@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://valtersjekabsons.lv/sitemap.xml
+Sitemap: https://valtersjekabsons.com/sitemap.xml

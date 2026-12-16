@@ -23,7 +23,7 @@ const sitemapIntegration = {
       const outputDir = fileURLToPath(dir);
       await mkdir(outputDir, { recursive: true });
       const urls = sitemapPages
-        .map((path) => `  <url><loc>https://valtersjekabsons.lv${path}</loc></url>`)
+        .map((path) => `  <url><loc>https://valtersjekabsons.com${path}</loc></url>`)
         .join('\n');
       await writeFile(
         `${outputDir}/sitemap.xml`,
@@ -36,7 +36,7 @@ const sitemapIntegration = {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://valtersjekabsons.lv',
+  site: 'https://valtersjekabsons.com',
   vite: {
     plugins: [tailwindcss()]
   },

@@ -6,8 +6,8 @@ export const driver = {
   discipline: "Drift racing",
   classes: ["LAF Street"],
   team: "Brokesports",
-  email: "info@valtersjekabsons.com",
-  website: "https://valtersjekabsons.lv",
+  email: "contact@valtersjekabsons.com",
+  website: "https://valtersjekabsons.com",
 } as const;
 
 export const navigation = [

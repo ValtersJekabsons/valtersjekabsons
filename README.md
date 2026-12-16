@@ -19,7 +19,7 @@ Create a production build with:
 npm run build
 ```
 
-The static output is written to `dist/` and can be deployed to Cloudflare Pages or Vercel. The build fetches the latest nine full-length videos from YouTube's Videos tab, so it needs network access to YouTube. New videos appear after the next build and deployment. Set the production domain to `https://valtersjekabsons.lv`.
+The static output is written to `dist/` and can be deployed to Cloudflare Pages or Vercel. The build fetches the latest nine full-length videos from YouTube's Videos tab, so it needs network access to YouTube. New videos appear after the next build and deployment. Set the production domain to `https://valtersjekabsons.com`.
 The production build includes `robots.txt`, `/sitemap.xml`, canonical metadata, and a noindex 404 page.
 
 ## Contact form
