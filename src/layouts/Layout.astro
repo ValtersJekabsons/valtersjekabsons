@@ -1,0 +1,152 @@
+---
+import { Image } from 'astro:assets';
+import heroShot from '../assets/homebackground.jpg';
+import SocialIcon from '../components/SocialIcon.astro';
+import { driver, navigation } from '../data/driver';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'lv';
+  noindex?: boolean;
+}
+
+const { title, description, lang = 'en', noindex = false } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const currentPath = pathname === '/' ? '/' : `${pathname}/`;
+const canonicalUrl = new URL(currentPath, driver.website).href;
+const socialImage = new URL(heroShot.src, driver.website).href;
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: driver.name,
+  alternateName: driver.alternateNames,
+  url: driver.website,
+  image: socialImage,
+  jobTitle: 'Latvian drift driver',
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Professional drift driver',
+  },
+  sameAs: [
+    'https://www.instagram.com/vjekabsons/',
+    'https://www.youtube.com/@valtersjekabsons',
+  ],
+  nationality: {
+    '@type': 'Country',
+    name: driver.country,
+  },
+  memberOf: {
+    '@type': 'SportsTeam',
+    name: driver.team,
+  },
+  description: `${driver.name} is a Latvian drift driver competing in ${driver.classes.join(' and ')}.`,
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={driver.name} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'lv' ? 'lv_LV' : 'en_US'} />
+    <meta property="og:site_name" content={`${driver.name} | Drift Driver #${driver.number}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="mx-auto max-w-7xl items-center gap-6 px-5 sm:px-8">
+        <a class="brand-mark" href="/" aria-label={`${driver.name} home`}>
+          Valters Jēkabsons <span class="brand-divider" aria-hidden="true">·</span>
+          <span class="brand-number">#92</span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          {navigation.map((item) => {
+            const itemPath = item.href === '/' ? '/' : item.href.replace(/\/+$/, '') + '/';
+            const active = itemPath === currentPath;
+            return (
+              <a
+                href={item.href}
+                class:list={['nav-link', { 'is-active': active }]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+        <nav class="header-social-links" aria-label="Social profiles">
+          <a
+            href="https://www.instagram.com/vjekabsons/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Valters Jēkabsons on Instagram"
+          >
+            <SocialIcon platform="instagram" />
+          </a>
+          <a
+            href="https://www.youtube.com/@valtersjekabsons"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Valters Jēkabsons on YouTube"
+          >
+            <SocialIcon platform="youtube" />
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <a class="footer-brand" href="/">{driver.name}<span> / #92</span></a>
+        <p>Latvia</p>
+        <a href={`mailto:${driver.email}`} class="footer-email">{driver.email}</a>
+        <p class="footer-copyright">© {new Date().getFullYear()} {driver.name}</p>
+      </div>
+    </footer>
+    <script>
+      const header = document.querySelector<HTMLElement>('.site-header');
+      if (!header) {
+        throw new Error('Expected the site header to exist.');
+      }
+
+      let frameRequested = false;
+      const updateHeader = () => {
+        header.classList.toggle('is-compact', window.scrollY > 32);
+        frameRequested = false;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (frameRequested) return;
+          frameRequested = true;
+          window.requestAnimationFrame(updateHeader);
+        },
+        { passive: true },
+      );
+
+      updateHeader();
+    </script>
+  </body>
+</html>

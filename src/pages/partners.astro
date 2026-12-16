@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { driver } from '../data/driver';
+import SocialIcon from '../components/SocialIcon.astro';
+
+const opportunities = [
+  { number: '01', title: 'Trackside visibility', text: 'Putting up your banners, setting up a booth in the paddock, and running giveaways at events.' },
+  { number: '02', title: 'Livery placement', text: 'Placing your logo on the drift car, where it can appear in event photos and videos.' },
+  { number: '03', title: 'Content & stories', text: 'Tagging your brand in posts, featuring your product, or running a contest together to help spread the word.' },
+];
+---
+
+<Layout
+  title="Partner with Valters Jēkabsons #92"
+  description="Explore practical partnership ideas with Latvian drift driver Valters Jēkabsons, including trackside branding, car livery, and motorsport content."
+>
+  <section class="page-hero partners-hero">
+    <div class="partner-orbit partner-orbit-one" aria-hidden="true"></div>
+    <div class="partner-orbit partner-orbit-two" aria-hidden="true"></div>
+    <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
+      <h1 class="page-hero-copy">Bring your brand closer to the action.</h1>
+    </div>
+  </section>
+
+  <section class="section-wrap content-section">
+    <div class="content-grid">
+      <h2>Ways we can work together</h2>
+      <div class="prose-copy">
+        <p class="lead-copy">I’m Valters Jēkabsons, a drift driver from Latvia.</p>
+        <p>
+          I’m open to working with brands interested in drifting. We can talk about ideas
+          like branding on the car, at events, or creating content together. If you have
+          an idea, get in touch and we can see if it’s a good fit.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/contact/">Contact me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opportunity-section">
+    <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <div class="opportunity-grid">
+        {opportunities.map((item) => (
+          <article class="opportunity-card">
+            <span class="opportunity-number">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span class="opportunity-rule"></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="brands-section">
+    <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <h2 class="brands-heading">Partner brands</h2>
+      <div class="partner-logo-grid">
+        <div class="partner-brand">
+          <img src="/brands/ledesign-logo.png" alt="LeDesign Customs" />
+          <a class="partner-social" href="https://www.instagram.com/ledesigncustoms/" target="_blank" rel="noopener noreferrer">
+            <SocialIcon platform="instagram" />
+            ledesigncustoms
+          </a>
+        </div>
+        <div class="partner-brand">
+          <img src="/brands/mkaperformance-logo.svg" alt="MKA Performance" />
+          <a class="partner-social" href="https://www.instagram.com/mkaperformance/" target="_blank" rel="noopener noreferrer">
+            <SocialIcon platform="instagram" />
+            mkaperformance
+          </a>
+        </div>
+        <div class="partner-brand">
+          <img src="/brands/brokesports-logo.png" alt="Brokesports" />
+          <a class="partner-social" href="https://www.instagram.com/brokesports/" target="_blank" rel="noopener noreferrer">
+            <SocialIcon platform="instagram" />
+            brokesports
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>

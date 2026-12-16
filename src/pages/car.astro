@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import photo2022 from '../assets/carYearPhotos/2022.webp';
+import photo2023 from '../assets/carYearPhotos/2023.jpg';
+import photo2024 from '../assets/carYearPhotos/2024.webp';
+import photo2025 from '../assets/carYearPhotos/2025.webp';
+import photo2026 from '../assets/carYearPhotos/2026.webp';
+
+const seasons = [
+  {
+    year: '2026',
+    photo: photo2026,
+    upgrades: [
+      'DIY fiberglass front bumper',
+      'Spare wheel well delete',
+      'Bucket seat',
+    ],
+  },
+  {
+    year: '2025',
+    photo: photo2025,
+    upgrades: [
+      'DIY fiberglass bonnet',
+      'DIY fiberglass trunk',
+      'DIY fiberglass rear bumper',
+      'Livery #2',
+    ],
+  },
+  {
+    year: '2024',
+    photo: photo2024,
+    upgrades: ['Fuel surge tank', 'Livery #1'],
+  },
+  {
+    year: '2023',
+    photo: photo2023,
+    upgrades: [
+      'Interior removal / chassis lightening',
+      'Rear firewall',
+      'Adjustable rear camber arms',
+      'Trailing arm brackets',
+    ],
+  },
+  {
+    year: '2022',
+    photo: photo2022,
+    upgrades: [
+      'Equal-length exhaust headers',
+      'M54b30 intake',
+      'Poly bushings',
+      'Welded diff',
+      'BC Racing coils',
+      'Hydro e-brake',
+      'Short shifter',
+    ],
+  },
+];
+---
+
+<Layout
+  title="BMW E46 328Ci Drift Car — Valters Jēkabsons #92"
+  description="Explore the setup and season-by-season development of Valters Jēkabsons drift car from 2022 to 2026."
+>
+  <section class="page-hero car-hero">
+    <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
+      <h1 class="page-hero-copy">A work in progress 24/7 - 365.</h1>
+    </div>
+  </section>
+
+  <section class="section-wrap content-section car-content-section">
+    <div class="car-history-intro">
+      <h2>BMW E46 328Ci · 2022-2026</h2>
+    </div>
+
+    <div class="car-setup">
+      <h3>Setup:</h3>
+      <p>
+        The car is a BMW E46 328Ci with M52TUB28 engine and a five-speed ZF manual transmission. <br />
+        Power: somewhere around 200 hp mark.<br />
+        Differential: I usually run a 3.23 differential.<br />
+        Rear Tires: after trying R15, R16 and R17, staying
+        within my series' 205 mm tyre-width limit. I settled on 205/45 R16 tyres.
+        Front Tires: 225/45 R17 tyres.<br />
+        Suspension: BC Racing BR series coilovers.<br />
+      </p>
+    </div>
+    <ol class="car-timeline">
+      {seasons.map((season) => (
+        <li class="car-timeline-item">
+          <h3 class="car-timeline-year">{season.year}</h3>
+          <div class="car-timeline-copy">
+            <p class="car-upgrades">{season.upgrades.join('\n')}</p>
+          </div>
+          <Image
+            src={season.photo}
+            alt={`BMW E46 328Ci at a drift event in ${season.year}`}
+            class="car-year-photo"
+            width={800}
+            height={450}
+            fit="cover"
+            loading="lazy"
+          />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section-wrap content-section car-cta-section">
+    <div class="content-grid">
+      <div class="prose-copy">
+        <p class="lead-copy">Explore more.</p>
+        <p>Read about how I got into drifting, see photos from the track, or explore ways we could work together.</p>
+        <div class="flex flex-wrap gap-5 pt-4">
+          <a class="text-link" href="/about/">About me <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/photos/">Photos <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/partners/">About partnership <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
