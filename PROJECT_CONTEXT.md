@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Build my static portfolio as Valters Jēkabsons, Latvian drift driver #92. The site should introduce me, tell my story, show my car and curated media, and explain practical ways a brand can work with me.
+Build my static portfolio as Valters Jēkabsons, Latvian drift driver. The site should introduce me, tell my story, show my car and curated media, and explain practical ways a brand can work with me.
 
 ## Confirmed profile details
 

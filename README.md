@@ -1,4 +1,4 @@
-# Valters Jēkabsons — Drift Driver #92
+# Valters Jēkabsons — Drift Driver
 
 Static, dark-mode portfolio for Latvian drift driver Valters Jēkabsons. The site uses Astro to render pages at build time and Tailwind CSS for utilities. See [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) for the site's goals, content boundaries, and page plans.
 
