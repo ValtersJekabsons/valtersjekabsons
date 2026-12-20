@@ -2,8 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { driver } from '../data/driver';
 
-const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT;
-const formspreeConfigured = Boolean(formspreeEndpoint);
+const web3FormsAccessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '2c51d523-421f-4864-ae45-6a24e536e619';
+const web3FormsEndpoint = 'https://api.web3forms.com/submit';
+const web3FormsConfigured = Boolean(web3FormsAccessKey);
 ---
 
 <Layout
@@ -23,13 +25,16 @@ const formspreeConfigured = Boolean(formspreeEndpoint);
         <h2>Get in<br /><span>touch.</span></h2>
         <div>
           <p>Use the form below, or email me directly.</p>
-          {formspreeConfigured ? (
+          {web3FormsConfigured ? (
             <form
               class="contact-form"
               id="contact-form"
-              action={formspreeEndpoint}
+              action={web3FormsEndpoint}
               method="POST"
             >
+              <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+              <input type="hidden" name="subject" value="New message from valtersjekabsons.com" />
+              <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" aria-hidden="true" />
               <div class="contact-form-field">
                 <label for="contact-email">Email</label>
                 <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required />
@@ -88,7 +93,7 @@ const formspreeConfigured = Boolean(formspreeEndpoint);
     const status = document.querySelector<HTMLElement>('#contact-form-status');
 
     if (!submitButton || !status || !form.action) {
-      throw new Error('The Formspree contact form is missing required configuration or elements.');
+      throw new Error('The Web3Forms contact form is missing required configuration or elements.');
     }
 
     form.addEventListener('submit', async (event) => {
@@ -104,15 +109,17 @@ const formspreeConfigured = Boolean(formspreeEndpoint);
           headers: { Accept: 'application/json' },
         });
 
-        if (!response.ok) {
-          throw new Error(`Formspree returned HTTP ${response.status}.`);
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || `Web3Forms returned HTTP ${response.status}.`);
         }
 
         form.reset();
         status.classList.add('is-success');
         status.textContent = 'Your message has been sent. Thanks for getting in touch.';
       } catch (error) {
-        console.error('Formspree contact form submission failed.', error);
+        console.error('Web3Forms contact form submission failed.', error);
         status.classList.add('is-error');
         status.textContent = 'Your message could not be sent. Please use the manual email link below.';
       } finally {

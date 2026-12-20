@@ -24,7 +24,7 @@ The production build includes `robots.txt`, `/sitemap.xml`, canonical metadata, 
 
 ## Contact form
 
-The contact form uses Formspree and is rendered when `PUBLIC_FORMSPREE_ENDPOINT` is configured at build time. Create a form in Formspree, copy its endpoint from the Integration page, and set it in a local `.env` file and in the deployment environment. See `.env.example` for the expected format. The direct email link remains available when the endpoint is not configured.
+The contact form uses Web3Forms. `PUBLIC_WEB3FORMS_ACCESS_KEY` overrides the built-in production access key at build time; set it in a local `.env` file or the deployment environment when using a different key. See `.env.example` for the expected format. The direct email link remains available.
 
 ## Site structure
 
@@ -34,4 +34,4 @@ The contact form uses Formspree and is rendered when `PUBLIC_FORMSPREE_ENDPOINT`
 - `src/assets/homebackground.jpg` is the locally optimized homepage hero photo.
 - `src/styles/global.css` contains the Tailwind entry point and shared visual system.
 
-The photo gallery is intended for hand-picked local images. Video selections, car build details, race results, and audience metrics should be added only when verified information and assets are supplied. Formspree handles the contact form without a site backend; no other application functionality is in scope.
+The photo gallery is intended for hand-picked local images. Video selections, car build details, race results, and audience metrics should be added only when verified information and assets are supplied. Web3Forms handles the contact form without a site backend; no other application functionality is in scope.

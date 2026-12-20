@@ -23,7 +23,7 @@ Build my static portfolio as Valters Jēkabsons, Latvian drift driver. The site 
 ## Product and technical direction
 
 - The site is a static Astro frontend, styled with Tailwind CSS and shared styles in `src/styles/global.css`.
-- Formspree powers the Contact page form as the site's only real application functionality. The static form is rendered only when `PUBLIC_FORMSPREE_ENDPOINT` is configured at build time; a direct `mailto:` link remains available regardless.
+- Web3Forms powers the Contact page form as the site's only real application functionality. `PUBLIC_WEB3FORMS_ACCESS_KEY` overrides the built-in production access key at build time; a direct `mailto:` link remains available.
 - Keep pages usable without a server-side application. Do not add a backend or unrelated interactive features.
 - Keep the existing shared layout, metadata, accessibility, and navigation patterns.
 
@@ -31,7 +31,7 @@ Build my static portfolio as Valters Jēkabsons, Latvian drift driver. The site 
 
 - **Car:** Show the same BMW E46 328Ci developing season by season from 2022 to 2026, newest year first. Present each year's confirmed upgrades as text alongside its supplied year-specific photo, with the setup summary above the timeline. Confirmed setup: M52TUB28 engine, five-speed ZF manual transmission, usually a 3.23 differential, and 205/45 R16 tyres selected to meet the series' 205 mm tyre-width limit after trying 15-, 16- and 17-inch wheels.
 - **Videos:** Show the latest nine full-length videos from my YouTube Videos tab at Astro build time, excluding Shorts. The page remains static and updates on the next successful build/deployment; it does not fetch at runtime.
-- **Contact:** A straightforward way to contact me via a Formspree form (when configured) or a direct email link, plus social profiles. Do not show a nonfunctional form before the Formspree endpoint is configured.
+- **Contact:** A straightforward way to contact me via a Web3Forms form or a direct email link, plus social profiles.
 
 ## Media and content status
 
