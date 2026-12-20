@@ -55,7 +55,9 @@ const personSchema = {
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={driver.name} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'lv' ? 'lv_LV' : 'en_US'} />
     <meta property="og:site_name" content={`${driver.name} | Drift Driver #${driver.number}`} />
@@ -63,6 +65,7 @@ const personSchema = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={`${driver.name} | Drift Driver #${driver.number}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
