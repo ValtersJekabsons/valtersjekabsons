@@ -470,7 +470,7 @@ a:focus-visible {
 
 .intro-section {
   padding-top: clamp(5rem, 11vw, 9rem);
-  padding-bottom: clamp(5rem, 10vw, 8rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .section-kicker {
@@ -544,8 +544,78 @@ a:focus-visible {
   background: #09090b;
 }
 
+.home-feature-heading {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.home-feature-heading > .section-kicker {
+  margin: 0;
+}
+
+.latest-videos-section {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.latest-videos-section > .section-kicker {
+  margin: 0 0 2rem;
+}
+
+.latest-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.latest-videos-more {
+  margin-top: 1.5rem;
+}
+
+.latest-video-card {
+  position: relative;
+  display: block;
+  min-height: 17rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #18181b;
+}
+
+.latest-video-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.latest-video-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.18), rgba(9, 9, 11, 0.9));
+  content: "";
+}
+
+.latest-video-card:hover img {
+  transform: scale(1.03);
+}
+
+.latest-video-title {
+  position: absolute;
+  z-index: 1;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  left: 1.6rem;
+  display: block;
+  color: #e4e4e7;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
 .home-feature-grid {
-  padding-top: 3rem;
+  padding-top: 2rem;
   padding-bottom: clamp(5rem, 10vw, 8rem);
 }
 
@@ -1604,6 +1674,10 @@ a:focus-visible {
 }
 
 @media (max-width: 800px) {
+  .latest-videos-grid {
+    grid-template-columns: 1fr;
+  }
+
   .primary-nav {
     gap: clamp(0.8rem, 3vw, 1.6rem);
   }

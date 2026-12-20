@@ -1,80 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { fetchYouTubeVideos, youtubeChannelUrl } from '../data/youtube';
 
-const channelUrl = 'https://www.youtube.com/@valtersjekabsons';
-interface YouTubeVideoGridItem {
-  richItemRenderer?: {
-    content?: {
-      lockupViewModel?: {
-        contentImage?: {
-          thumbnailViewModel?: {
-            image?: {
-              sources?: Array<{ url?: string }>;
-            };
-          };
-        };
-        metadata?: {
-          lockupMetadataViewModel?: {
-            title?: { content?: string };
-          };
-        };
-      };
-    };
-  };
-}
-
-interface YouTubeVideosPageData {
-  contents?: {
-    twoColumnBrowseResultsRenderer?: {
-      tabs?: Array<{
-        tabRenderer?: {
-          selected?: boolean;
-          content?: {
-            richGridRenderer?: {
-              contents?: YouTubeVideoGridItem[];
-            };
-          };
-        };
-      }>;
-    };
-  };
-}
-
-let videos: Array<{ id: string; title: string; thumbnail: string }> = [];
-
-try {
-  const videosPageResponse = await fetch(`${channelUrl}/videos?cbrd=1&ucbcb=1`);
-
-  if (videosPageResponse.ok) {
-    const videosPageHtml = await videosPageResponse.text();
-    const initialDataMarker = 'ytInitialData = ';
-    const initialDataStart = videosPageHtml.indexOf(initialDataMarker);
-    const initialDataEnd = videosPageHtml.indexOf(';</script>', initialDataStart);
-
-    if (initialDataStart >= 0 && initialDataEnd >= 0) {
-      const pageData = JSON.parse(
-        videosPageHtml.slice(initialDataStart + initialDataMarker.length, initialDataEnd),
-      ) as YouTubeVideosPageData;
-      const selectedTab = pageData.contents?.twoColumnBrowseResultsRenderer?.tabs?.find(
-        ({ tabRenderer }) => tabRenderer?.selected,
-      )?.tabRenderer;
-      const gridItems = selectedTab?.content?.richGridRenderer?.contents ?? [];
-      videos = gridItems
-        .flatMap((item) => {
-          const model = item.richItemRenderer?.content?.lockupViewModel;
-          const title = model?.metadata?.lockupMetadataViewModel?.title?.content;
-          const sources = model?.contentImage?.thumbnailViewModel?.image?.sources;
-          const thumbnail = sources?.[sources.length - 1]?.url;
-          const id = thumbnail?.match(/\/vi\/([^/]+)\//)?.[1];
-
-          return id && title && thumbnail ? [{ id, title, thumbnail }] : [];
-        })
-        .slice(0, 9);
-    }
-  }
-} catch (error) {
-  console.error('Could not load YouTube videos during the production build.', error);
-}
+const videos = await fetchYouTubeVideos(9);
+const channelUrl = youtubeChannelUrl;
 ---
 
 <Layout
@@ -94,29 +23,32 @@ try {
     {videos.length > 0 ? (
       videos.map((video) => (
         <button
-          class="video-thumbnail group relative block w-full overflow-hidden bg-surface"
+          class="video-thumbnail group block w-full"
           type="button"
           data-video-id={video.id}
           data-video-title={video.title}
           aria-haspopup="dialog"
           aria-label={`Play ${video.title}`}
         >
-          <img
-            class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            src={video.thumbnail}
-            alt={`Thumbnail for ${video.title}`}
-            width="480"
-            height="360"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="video-play-overlay" aria-hidden="true">
-            <span class="video-play-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
+          <span class="video-thumbnail-media relative block w-full overflow-hidden bg-surface">
+            <img
+              class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              src={video.thumbnail}
+              alt={`Thumbnail for ${video.title}`}
+              width="480"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="video-play-overlay" aria-hidden="true">
+              <span class="video-play-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
             </span>
           </span>
+          <span class="video-thumbnail-title">{video.title}</span>
         </button>
       ))
     ) : (
@@ -182,7 +114,17 @@ try {
   <style>
     .video-thumbnail {
       padding: 0;
+      text-align: left;
       cursor: pointer;
+    }
+
+    .video-thumbnail-title {
+      display: block;
+      padding-top: 0.85rem;
+      color: #e4e4e7;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
     }
 
     .video-play-overlay {
