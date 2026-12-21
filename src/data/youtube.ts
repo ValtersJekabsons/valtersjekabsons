@@ -1,4 +1,4 @@
-const channelUrl = 'https://www.youtube.com/@valtersjekabsons';
+const channelUrl = "https://www.youtube.com/@valtersjekabsons";
 
 interface YouTubeVideoGridItem {
   richItemRenderer?: {
@@ -51,16 +51,19 @@ export async function fetchYouTubeVideos(limit = 9): Promise<YouTubeVideo[]> {
     if (!response.ok) return [];
 
     const html = await response.text();
-    const marker = 'ytInitialData = ';
+    const marker = "ytInitialData = ";
     const start = html.indexOf(marker);
-    const end = html.indexOf(';</script>', start);
+    const end = html.indexOf(";</script>", start);
 
     if (start < 0 || end < 0) return [];
 
-    const pageData = JSON.parse(html.slice(start + marker.length, end)) as YouTubeVideosPageData;
-    const selectedTab = pageData.contents?.twoColumnBrowseResultsRenderer?.tabs?.find(
-      ({ tabRenderer }) => tabRenderer?.selected,
-    )?.tabRenderer;
+    const pageData = JSON.parse(
+      html.slice(start + marker.length, end),
+    ) as YouTubeVideosPageData;
+    const selectedTab =
+      pageData.contents?.twoColumnBrowseResultsRenderer?.tabs?.find(
+        ({ tabRenderer }) => tabRenderer?.selected,
+      )?.tabRenderer;
     const gridItems = selectedTab?.content?.richGridRenderer?.contents ?? [];
 
     return gridItems
@@ -75,7 +78,10 @@ export async function fetchYouTubeVideos(limit = 9): Promise<YouTubeVideo[]> {
       })
       .slice(0, limit);
   } catch (error) {
-    console.error('Could not load YouTube videos during the production build.', error);
+    console.error(
+      "Could not load YouTube videos during the production build.",
+      error,
+    );
     return [];
   }
 }
