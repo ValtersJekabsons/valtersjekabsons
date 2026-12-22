@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import heroPosterShot from '../assets/photos/valters-jekabsons-drift-45.jpg';
+import heroPosterShot from '../assets/photos/valters-jekabsons-drift-45-hero.webp';
 import heroClip from '../assets/heroclip.mp4';
 ---
 
@@ -9,12 +9,13 @@ import heroClip from '../assets/heroclip.mp4';
     src={heroPosterShot}
     alt=""
     class="page-hero-poster"
-    width={2048}
-    height={1365}
+    width={1920}
+    height={640}
+    loading="eager"
+    fetchpriority="high"
   />
   <video
     class="page-hero-video"
-    poster={heroPosterShot.src}
     autoplay
     muted
     loop
@@ -47,7 +48,7 @@ import heroClip from '../assets/heroclip.mp4';
     heroVideos.forEach((heroVideo) => {
       if (heroVideo.dataset.motionReadyBound !== 'true') {
         heroVideo.dataset.motionReadyBound = 'true';
-        heroVideo.addEventListener('canplay', () => {
+        heroVideo.addEventListener('canplaythrough', () => {
           if (!reducedMotion.matches) {
             heroVideo.classList.add('is-ready');
           }
