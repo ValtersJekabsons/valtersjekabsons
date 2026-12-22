@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import PageHeroMedia from '../components/PageHeroMedia.astro';
 import photo2022 from '../assets/carYearPhotos/2022.webp';
 import photo2023 from '../assets/carYearPhotos/2023.jpg';
 import photo2024 from '../assets/carYearPhotos/2024.webp';
@@ -63,6 +64,7 @@ const seasons = [
   description="Explore the setup and season-by-season development of Valters Jēkabsons drift car from 2022 to 2026."
 >
   <section class="page-hero car-hero">
+    <PageHeroMedia />
     <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
       <h1 class="page-hero-copy">A work in progress 24/7 - 365.</h1>
     </div>

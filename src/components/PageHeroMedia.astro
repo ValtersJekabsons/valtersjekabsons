@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import heroPosterShot from '../assets/photos/valters-jekabsons-drift-45.jpg';
+import heroClip from '../assets/heroclip.mp4';
+---
+
+<div class="page-hero-media" aria-hidden="true" transition:persist="page-hero-media">
+  <Image
+    src={heroPosterShot}
+    alt=""
+    class="page-hero-poster"
+    width={2048}
+    height={1365}
+  />
+  <video
+    class="page-hero-video"
+    poster={heroPosterShot.src}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+  >
+    <source src={heroClip} type="video/mp4" />
+  </video>
+</div>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionPreferenceBound = false;
+
+  const updateMotionPreference = () => {
+    const heroVideos = document.querySelectorAll<HTMLVideoElement>('.page-hero-video');
+    heroVideos.forEach((heroVideo) => {
+      if (reducedMotion.matches) {
+        heroVideo.pause();
+        heroVideo.classList.remove('is-ready');
+      } else {
+        heroVideo.play().catch(() => undefined);
+      }
+    });
+  };
+
+  const initializeHeroVideos = () => {
+    const heroVideos = document.querySelectorAll<HTMLVideoElement>('.page-hero-video');
+
+    heroVideos.forEach((heroVideo) => {
+      if (heroVideo.dataset.motionReadyBound !== 'true') {
+        heroVideo.dataset.motionReadyBound = 'true';
+        heroVideo.addEventListener('canplay', () => {
+          if (!reducedMotion.matches) {
+            heroVideo.classList.add('is-ready');
+          }
+        }, { once: true });
+      }
+    });
+
+    if (!motionPreferenceBound) {
+      reducedMotion.addEventListener('change', updateMotionPreference);
+      motionPreferenceBound = true;
+    }
+
+    updateMotionPreference();
+  };
+
+  document.addEventListener('astro:page-load', initializeHeroVideos);
+  initializeHeroVideos();
+</script>

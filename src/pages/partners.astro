@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeroMedia from '../components/PageHeroMedia.astro';
 import { driver } from '../data/driver';
 import SocialIcon from '../components/SocialIcon.astro';
 
@@ -15,8 +16,7 @@ const opportunities = [
   description="Explore practical partnership ideas with Latvian drift driver Valters Jēkabsons, including trackside branding, car livery, and motorsport content."
 >
   <section class="page-hero partners-hero">
-    <div class="partner-orbit partner-orbit-one" aria-hidden="true"></div>
-    <div class="partner-orbit partner-orbit-two" aria-hidden="true"></div>
+    <PageHeroMedia />
     <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
       <h1 class="page-hero-copy">Bring your brand closer to the action.</h1>
     </div>

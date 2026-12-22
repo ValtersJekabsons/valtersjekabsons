@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import PageHeroMedia from '../components/PageHeroMedia.astro';
 import { driver } from '../data/driver';
 import profileShot from '../assets/profileColor.webp';
 import carLineShot from '../assets/carLine.jpg';
@@ -11,6 +12,7 @@ import carLineShot from '../assets/carLine.jpg';
   description="Read Valters Jēkabsons' drift story."
 >
   <section class="page-hero about-hero">
+    <PageHeroMedia />
     <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
       <h1 class="page-hero-copy">A drift driver from Latvia</h1>
     </div>
@@ -88,4 +90,5 @@ import carLineShot from '../assets/carLine.jpg';
       </div>
     </div>
   </section>
+
 </Layout>

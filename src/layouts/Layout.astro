@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
 import heroShot from '../assets/homebackground.jpg';
 import SocialIcon from '../components/SocialIcon.astro';
 import { driver, navigation } from '../data/driver';
@@ -72,6 +73,7 @@ const personSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <title>{title}</title>
+    <ClientRouter />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeroMedia from '../components/PageHeroMedia.astro';
 import { fetchYouTubeVideos, youtubeChannelUrl } from '../data/youtube';
 
 const videos = await fetchYouTubeVideos(9);
@@ -11,6 +12,7 @@ const channelUrl = youtubeChannelUrl;
   description="Watch Valters Jēkabsons' latest full-length drift onboards, event videos, and trackside moments on YouTube."
 >
   <section class="page-hero">
+    <PageHeroMedia />
     <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
       <h1 class="page-hero-copy">Onboards, event days and vlogs.</h1>
     </div>

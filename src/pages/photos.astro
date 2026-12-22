@@ -2,6 +2,7 @@
 import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from '../layouts/Layout.astro';
+import PageHeroMedia from '../components/PageHeroMedia.astro';
 
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/photos/*.{jpg,jpeg,png,webp}',
@@ -33,6 +34,7 @@ if (photos.length === 0) {
   description="View a curated gallery of motorsport and drift event photos featuring Latvian drift driver Valters Jēkabsons."
 >
   <section class="page-hero">
+    <PageHeroMedia />
     <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
       <h1 class="page-hero-copy">Photos from the track.</h1>
     </div>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeroMedia from '../components/PageHeroMedia.astro';
 import { driver } from '../data/driver';
 
 const web3FormsAccessKey =
@@ -13,6 +14,7 @@ const web3FormsConfigured = Boolean(web3FormsAccessKey);
   description="Contact Latvian drift driver Valters Jēkabsons about media, events, collaboration ideas, or motorsport partnerships."
 >
   <section class="page-hero">
+    <PageHeroMedia />
     <div class="page-hero-inner mx-auto max-w-7xl px-5 sm:px-8">
       <h1 class="page-hero-copy">Have a question or an idea? Send me a message.</h1>
     </div>
