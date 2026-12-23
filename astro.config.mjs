@@ -22,8 +22,12 @@ const sitemapIntegration = {
     'astro:build:done': async ({ dir }) => {
       const outputDir = fileURLToPath(dir);
       await mkdir(outputDir, { recursive: true });
+      const lastmod = new Date().toISOString().slice(0, 10);
       const urls = sitemapPages
-        .map((path) => `  <url><loc>https://valtersjekabsons.com${path}</loc></url>`)
+        .map(
+          (path) =>
+            `  <url><loc>https://valtersjekabsons.com${path}</loc><lastmod>${lastmod}</lastmod></url>`,
+        )
         .join('\n');
       await writeFile(
         `${outputDir}/sitemap.xml`,

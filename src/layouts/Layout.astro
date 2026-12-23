@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import heroShot from '../assets/homebackground.jpg';
 import SocialIcon from '../components/SocialIcon.astro';
@@ -17,24 +16,19 @@ const { title, description, lang = 'en', noindex = false } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const currentPath = pathname === '/' ? '/' : `${pathname}/`;
 const canonicalUrl = new URL(currentPath, driver.website).href;
-const socialImage = new URL(heroShot.src, driver.website).href;
+const socialImage = heroShot.src.startsWith('http')
+  ? heroShot.src
+  : new URL(heroShot.src, driver.website).href;
+const personId = `${driver.website}/#person`;
+const websiteId = `${driver.website}/#website`;
 const personSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: driver.name,
   alternateName: driver.alternateNames,
   url: driver.website,
   image: socialImage,
-  jobTitle: 'Latvian drift driver',
-  hasOccupation: {
-    '@type': 'Occupation',
-    name: 'Professional drift driver',
-  },
-  sameAs: [
-    'https://www.instagram.com/vjekabsons/',
-    'https://www.youtube.com/@valtersjekabsons',
-    'https://driftfan.com/lv/soitjad/valters-jekabsons/',
-  ],
+  jobTitle: 'Drift racing driver',
   nationality: {
     '@type': 'Country',
     name: driver.country,
@@ -43,7 +37,46 @@ const personSchema = {
     '@type': 'SportsTeam',
     name: driver.team,
   },
-  description: `${driver.name} is a Latvian drift driver competing in ${driver.classes.join(' and ')}.`,
+  sameAs: [
+    'https://www.instagram.com/vjekabsons/',
+    'https://www.youtube.com/@valtersjekabsons',
+  ],
+};
+const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: driver.website,
+  name: `${driver.name} | Drift Driver #${driver.number}`,
+  description: `${driver.name} official website — Latvian drift driver, car, videos, photos and partnerships.`,
+  inLanguage: lang,
+  publisher: { '@id': personId },
+};
+const breadcrumbItems = [
+  { name: 'Home', item: driver.website },
+  ...(pathname === '/'
+    ? []
+    : [{ name: title.replace(/\s*[—|-].*$/, ''), item: canonicalUrl }]),
+];
+const breadcrumbSchema =
+  pathname === '/'
+    ? null
+    : {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems.map((breadcrumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: breadcrumb.name,
+          item: breadcrumb.item,
+        })),
+      };
+const graph = [
+  personSchema,
+  websiteSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
 };
 ---
 
@@ -54,7 +87,12 @@ const personSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#09090b" />
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta
+      name="robots"
+      content={noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
     <meta name="author" content={driver.name} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
@@ -72,9 +110,10 @@ const personSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={`${driver.name} | Drift Driver #${driver.number}`} />
     <title>{title}</title>
     <ClientRouter />
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
